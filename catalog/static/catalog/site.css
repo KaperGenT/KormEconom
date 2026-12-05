@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f3eb; color: #23332a; font: 16px/1.55 system-ui, sans-serif; }
+.wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+header { background: #fffdf6; border-bottom: 1px solid #e1dfd4; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 16px; }
+.brand { font-weight: 850; font-size: 1.3rem; text-decoration: none; }
+.mark { display: inline-grid; place-items: center; width: 36px; aspect-ratio: 1; background: #244835; color: #fff; border-radius: 9px; }
+nav { display: flex; flex-wrap: wrap; gap: 16px; }
+a { color: #24563d; }
+nav a { font-weight: 650; text-decoration: none; }
+main { min-height: 73vh; padding-block: 32px 54px; }
+h1, h2, h3 { line-height: 1.14; }
+h1 { font-size: clamp(2.1rem, 6vw, 4.4rem); margin: 0 0 .45em; letter-spacing: -.05em; max-width: 16ch; }
+.hero { background: #254a37; color: #fffdf2; padding: clamp(26px, 6vw, 68px); border-radius: 22px; }
+.hero p { max-width: 36rem; font-size: 1.12rem; }
+footer { border-top: 1px solid #e1dfd4; color: #4a5b4e; }
+@media (max-width: 640px) { .bar { align-items: flex-start; flex-direction: column; } }

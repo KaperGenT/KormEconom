@@ -1,5 +1,5 @@
-from django.http import HttpResponse
+from django.shortcuts import render
 
 
 def home(request):
-    return HttpResponse("КормЭконом — учебный каталог сельскохозяйственных кормов")
+    return render(request, "home.html")
