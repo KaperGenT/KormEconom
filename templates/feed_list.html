@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Каталог кормов · КормЭконом{% endblock %}
+{% block content %}
+<h1>Каталог кормов</h1>
+<p class="muted">Цены и составы в каталоге приведены для демонстрации.</p>
+{% block filters %}{% endblock %}
+{% block listing %}<div class="cards">
+{% for feed in feeds %}{% include "feed_card.html" %}{% empty %}<p>Корма не найдены.</p>{% endfor %}
+</div>{% endblock %}
+{% endblock %}

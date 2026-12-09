@@ -15,3 +15,27 @@ h1 { font-size: clamp(2.1rem, 6vw, 4.4rem); margin: 0 0 .45em; letter-spacing: -
 .hero p { max-width: 36rem; font-size: 1.12rem; }
 footer { border-top: 1px solid #e1dfd4; color: #4a5b4e; }
 @media (max-width: 640px) { .bar { align-items: flex-start; flex-direction: column; } }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 16px; }
+.card { background: #fffdf6; border: 1px solid #e1dfd4; border-radius: 14px; padding: 18px; }
+.card h3 { margin: .55em 0; }
+.card h3 a { text-decoration: none; }
+.card p, .muted { color: #4a5b4e; }
+.tag { background: #e7eddf; padding: 3px 9px; border-radius: 12px; font-size: .85rem; }
+.metrics { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-top: 1px solid #e1dfd4; padding-top: 12px; }
+.button, button { display: inline-block; border: 1px solid #254a37; border-radius: 9px; background: #254a37; color: white; padding: 9px 16px; text-decoration: none; font: inherit; font-weight: 700; cursor: pointer; }
+.cream { background: #e7e4bd; color: #213728; border-color: #e7e4bd; }
+.detail { max-width: 680px; }
+dt { font-weight: 700; }
+dd { margin: 0 0 12px; }
+
+/* Catalog cards and values remain readable on narrow screens. */
+.cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); }
+.card { min-width: 0; overflow-wrap: anywhere; }
+.metrics { justify-content: flex-start; column-gap: 18px; row-gap: 6px; align-items: baseline; }
+.metrics strong { color: #234a35; }
+.metrics span { color: #425549; }
+.hero .button { background: #f3edc5; color: #24352b; border-color: #f3edc5; }
+.hero .button:hover { background: #fff8d6; }
+.hero .hero-link { color: #fffdf2; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 28px); } }
