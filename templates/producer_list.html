@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Производители · КормЭконом{% endblock %}
+{% block content %}
+<h1>Производители</h1>
+<p class="muted">Учебные профили для демонстрации каталога.</p>
+<div class="cards">
+{% for producer in producers %}
+<article class="card"><span class="tag">{{ producer.region }}</span><h3><a href="{% url 'producer_detail' producer.pk %}">{{ producer.name }}</a></h3><p>{{ producer.description }}</p></article>
+{% empty %}<p>Производители ещё не добавлены.</p>{% endfor %}
+</div>
+{% endblock %}

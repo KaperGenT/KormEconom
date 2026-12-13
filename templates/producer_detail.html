@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ producer.name }} · КормЭконом{% endblock %}
+{% block content %}
+<a href="{% url 'producer_list' %}">← Производители</a>
+<h1>{{ producer.name }}</h1><p>{{ producer.region }}</p><p>{{ producer.description }}</p>
+{% if producer.site %}<p><a href="{{ producer.site }}">Сайт производителя</a></p>{% endif %}
+<h2>Ассортимент</h2>
+<div class="cards">{% for feed in feeds %}{% include "feed_card.html" %}{% empty %}<p>Ассортимент пока пуст.</p>{% endfor %}</div>
+{% endblock %}

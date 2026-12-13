@@ -7,7 +7,7 @@
 </head><body>
 <header><div class="wrap bar">
 <a class="brand" href="{% url 'home' %}"><span class="mark">К</span> КормЭконом</a>
-<nav aria-label="Разделы">{% block nav %}<a href="{% url 'home' %}">Главная</a><a href="{% url 'feed_list' %}">Каталог</a>{% endblock %}</nav>
+<nav aria-label="Разделы">{% block nav %}<a href="{% url 'home' %}">Главная</a><a href="{% url 'feed_list' %}">Каталог</a><a href="{% url 'producer_list' %}">Производители</a>{% endblock %}</nav>
 </div></header>
 <main class="wrap">{% block content %}{% endblock %}</main>
 <footer><div class="wrap bar"><strong>КормЭконом</strong><span>Учебный проект · МИСПИСИТ</span></div></footer>
