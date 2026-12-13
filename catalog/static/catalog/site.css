@@ -29,6 +29,12 @@ footer { border-top: 1px solid #e1dfd4; color: #4a5b4e; }
 dt { font-weight: 700; }
 dd { margin: 0 0 12px; }
 
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; align-items: end; }
+.filters label { display: block; font-weight: 650; }
+.filters input, .filters select { width: 100%; padding: 8px; border: 1px solid #aeb8a9; border-radius: 7px; background: white; font: inherit; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.errorlist { padding-left: 18px; color: #a73220; }
+
 /* Catalog cards and values remain readable on narrow screens. */
 .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); }
 .card { min-width: 0; overflow-wrap: anywhere; }
@@ -39,3 +45,7 @@ dd { margin: 0 0 12px; }
 .hero .button:hover { background: #fff8d6; }
 .hero .hero-link { color: #fffdf2; text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 640px) { .wrap { width: calc(100% - 28px); } }
+
+.filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+.filters > div:first-child { grid-column: span 2; }
+@media (max-width: 680px) { .filters > div:first-child { grid-column: 1 / -1; } }

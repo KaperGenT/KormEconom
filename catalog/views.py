@@ -1,5 +1,6 @@
 from django.shortcuts import get_object_or_404, render
 
+from .forms import FeedFilterForm
 from .models import Feed, Producer
 
 
@@ -9,7 +10,30 @@ def home(request):
 
 def feed_list(request):
     feeds = Feed.objects.select_related("producer")
-    return render(request, "feed_list.html", {"feeds": feeds})
+    regions = Producer.objects.order_by("region").values_list("region", flat=True).distinct()
+    form = FeedFilterForm(request.GET, regions=regions)
+    if form.is_valid():
+        filters = form.cleaned_data
+        if filters["region"]:
+            feeds = feeds.filter(producer__region=filters["region"])
+        if filters["q"]:
+            q = filters["q"].casefold()
+            # Python casefold keeps Cyrillic search case-insensitive on SQLite.
+            ids = [
+                feed.pk for feed in feeds
+                if any(q in value.casefold()
+                       for value in (feed.name, feed.composition, feed.producer.name, feed.producer.region))
+            ]
+            feeds = feeds.filter(pk__in=ids)
+        if filters["animal"]:
+            feeds = feeds.filter(animal=filters["animal"])
+        if filters["max_price"]:
+            feeds = feeds.filter(price__lte=filters["max_price"])
+        if filters["sort"] == "cheap":
+            feeds = feeds.order_by("price", "name", "pk")
+        elif filters["sort"] == "protein":
+            feeds = feeds.order_by("-protein", "name", "pk")
+    return render(request, "feed_list.html", {"feeds": feeds, "filter_form": form})
 
 
 def feed_detail(request, pk):
