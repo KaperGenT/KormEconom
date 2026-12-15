@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Сравнение кормов · КормЭконом{% endblock %}
+{% block content %}
+<a href="{% url 'feed_list' %}">← Вернуться в каталог</a>
+<h1>Сравнение кормов</h1>
+{% if too_many %}<p>Показаны первые три выбранных корма.</p>{% endif %}
+{% if feeds|length < 2 %}<p>В каталоге отметьте минимум два корма.</p>{% else %}
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица сравнения кормов"><table>
+<thead><tr><th scope="col">Характеристика</th>{% for feed in feeds %}<th scope="col"><a href="{% url 'feed_detail' feed.pk %}">{{ feed.name }}</a></th>{% endfor %}</tr></thead>
+<tbody>
+<tr><th scope="row">Животные</th>{% for feed in feeds %}<td>{{ feed.get_animal_display }}</td>{% endfor %}</tr>
+<tr><th scope="row">Производитель</th>{% for feed in feeds %}<td>{{ feed.producer }}</td>{% endfor %}</tr>
+<tr><th scope="row">Цена, ₽/кг</th>{% for feed in feeds %}<td>{{ feed.price }}</td>{% endfor %}</tr>
+<tr><th scope="row">Протеин, %</th>{% for feed in feeds %}<td>{{ feed.protein }}</td>{% endfor %}</tr>
+<tr><th scope="row">Состав</th>{% for feed in feeds %}<td>{{ feed.composition }}</td>{% endfor %}</tr>
+</tbody></table></div>
+{% endif %}
+{% endblock %}

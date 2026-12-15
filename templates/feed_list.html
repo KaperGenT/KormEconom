@@ -8,7 +8,9 @@
 <div class="actions"><button type="submit">Применить</button> <a href="{% url 'feed_list' %}">Сбросить</a></div>
 </form>
 <p aria-live="polite">Найдено: {{ feeds|length }}</p>
-{% block listing %}<div class="cards">
-{% for feed in feeds %}{% include "feed_card.html" %}{% empty %}<p>Корма не найдены.</p>{% endfor %}
-</div>{% endblock %}
+{% block listing %}<form action="{% url 'compare' %}" method="get">
+{% if feeds %}<p class="actions"><button type="submit">Сравнить выбранные</button><span>Отметьте 2 или 3 корма.</span></p>{% endif %}
+<div class="cards">
+{% for feed in feeds %}{% include "feed_card.html" with selectable=True %}{% empty %}<p>Корма не найдены.</p>{% endfor %}
+</div></form>{% endblock %}
 {% endblock %}

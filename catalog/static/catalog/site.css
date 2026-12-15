@@ -35,6 +35,13 @@ dd { margin: 0 0 12px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .errorlist { padding-left: 18px; color: #a73220; }
 
+.choose { display: block; margin-top: 12px; }
+.choose input { accent-color: #254a37; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fffdf6; }
+th, td { padding: .85rem; text-align: left; vertical-align: top; border: 1px solid #e1dfd4; }
+thead { background: #e7eddf; }
+
 /* Catalog cards and values remain readable on narrow screens. */
 .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); }
 .card { min-width: 0; overflow-wrap: anywhere; }
@@ -49,3 +56,11 @@ dd { margin: 0 0 12px; }
 .filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
 .filters > div:first-child { grid-column: span 2; }
 @media (max-width: 680px) { .filters > div:first-child { grid-column: 1 / -1; } }
+
+/* Horizontal scrolling preserves separate columns on phones. */
+.table-wrap { border: 1px solid #bdc9bd; border-radius: 12px; }
+.table-wrap table { min-width: 610px; }
+.table-wrap :is(th, td) { border: 1px solid #c8d2c8; padding: 14px; }
+.table-wrap thead th { background: #dfebdc; }
+.table-wrap tbody th { background: #eef4ea; min-width: 145px; }
+.table-wrap tbody tr:nth-child(even) td { background: #f3f7ef; }

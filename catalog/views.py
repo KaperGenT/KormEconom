@@ -49,3 +49,14 @@ def producer_detail(request, pk):
     producer = get_object_or_404(Producer, pk=pk)
     feeds = producer.feeds.select_related("producer")
     return render(request, "producer_detail.html", {"producer": producer, "feeds": feeds})
+
+
+def compare(request):
+    # Limit the selection size and accept only bounded numeric primary keys.
+    selected = list(dict.fromkeys(
+        int(value) for value in request.GET.getlist("feed")
+        if value.isascii() and value.isdigit() and 1 <= len(value) <= 10
+    ))
+    by_id = Feed.objects.select_related("producer").in_bulk(selected[:3])
+    feeds = [by_id[pk] for pk in selected[:3] if pk in by_id]
+    return render(request, "compare.html", {"feeds": feeds, "too_many": len(selected) > 3})
