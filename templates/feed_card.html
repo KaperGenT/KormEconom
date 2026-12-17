@@ -1,7 +1,0 @@
-<article class="card">
-<span class="tag">{{ feed.get_animal_display }}</span>
-<h3><a href="{% url 'feed_detail' feed.pk %}">{{ feed.name }}</a></h3>
-<p>{{ feed.producer }} · {{ feed.producer.region }}</p>
-<div class="metrics"><strong>{{ feed.price }} ₽/кг</strong> <span>{{ feed.protein }} % протеина</span></div>
-{% if selectable %}<label class="choose"><input type="checkbox" name="feed" value="{{ feed.pk }}"> К сравнению</label>{% endif %}
-</article>

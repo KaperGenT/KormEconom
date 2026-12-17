@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_KormEconom" targetNamespace="urn:kormeconom">
+  <bpmn:collaboration id="Collaboration"><bpmn:participant id="Pool" name="КормЭконом" processRef="Process"/></bpmn:collaboration>
+  <bpmn:process id="Process" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Buyer" name="Пользователь"><bpmn:flowNodeRef>Start</bpmn:flowNodeRef><bpmn:flowNodeRef>Find</bpmn:flowNodeRef><bpmn:flowNodeRef>Select</bpmn:flowNodeRef><bpmn:flowNodeRef>Correct</bpmn:flowNodeRef><bpmn:flowNodeRef>Save</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="System" name="Система"><bpmn:flowNodeRef>Check</bpmn:flowNodeRef><bpmn:flowNodeRef>Valid</bpmn:flowNodeRef><bpmn:flowNodeRef>Display</bpmn:flowNodeRef><bpmn:flowNodeRef>Write</bpmn:flowNodeRef><bpmn:flowNodeRef>End</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Старт"><bpmn:outgoing>F1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="Find" name="Найти корма"><bpmn:incoming>F1</bpmn:incoming><bpmn:outgoing>F2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Select" name="Отметить 2–3 корма"><bpmn:incoming>F2</bpmn:incoming><bpmn:incoming>F7</bpmn:incoming><bpmn:outgoing>F3</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="Check" name="Проверить выбор"><bpmn:incoming>F3</bpmn:incoming><bpmn:outgoing>F4</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Valid" name="Выбор допустим?" default="F6"><bpmn:incoming>F4</bpmn:incoming><bpmn:outgoing>F5</bpmn:outgoing><bpmn:outgoing>F6</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Display" name="Показать таблицу"><bpmn:incoming>F5</bpmn:incoming><bpmn:outgoing>F8</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:userTask id="Save" name="Сохранить подборку"><bpmn:incoming>F8</bpmn:incoming><bpmn:outgoing>F9</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="Write" name="Записать подборку"><bpmn:incoming>F9</bpmn:incoming><bpmn:outgoing>F10</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="End" name="Конец"><bpmn:incoming>F10</bpmn:incoming></bpmn:endEvent>
+    <bpmn:userTask id="Correct" name="Исправить выбор"><bpmn:incoming>F6</bpmn:incoming><bpmn:outgoing>F7</bpmn:outgoing></bpmn:userTask>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Find"></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F2" sourceRef="Find" targetRef="Select"></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F3" sourceRef="Select" targetRef="Check"></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F4" sourceRef="Check" targetRef="Valid"></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F5" sourceRef="Valid" targetRef="Display" name="Да"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">validSelection</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F6" sourceRef="Valid" targetRef="Correct" name="Нет"></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F7" sourceRef="Correct" targetRef="Select"></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F8" sourceRef="Display" targetRef="Save"></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F9" sourceRef="Save" targetRef="Write"></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F10" sourceRef="Write" targetRef="End"></bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram"><bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+    <bpmndi:BPMNShape id="Pool_shape" bpmnElement="Pool" isHorizontal="true"><dc:Bounds x="30" y="67" width="1060" height="445"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Buyer_shape" bpmnElement="Buyer" isHorizontal="true"><dc:Bounds x="60" y="67" width="1030" height="178"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="System_shape" bpmnElement="System" isHorizontal="true"><dc:Bounds x="60" y="245" width="1030" height="267"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Start_shape" bpmnElement="Start"><dc:Bounds x="105" y="120" width="56" height="56"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Find_shape" bpmnElement="Find"><dc:Bounds x="190" y="108" width="140" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Select_shape" bpmnElement="Select"><dc:Bounds x="355" y="108" width="150" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Check_shape" bpmnElement="Check"><dc:Bounds x="530" y="295" width="150" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Valid_shape" bpmnElement="Valid"><dc:Bounds x="700" y="285" width="122" height="92"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Display_shape" bpmnElement="Display"><dc:Bounds x="865" y="295" width="145" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Save_shape" bpmnElement="Save"><dc:Bounds x="865" y="108" width="145" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Write_shape" bpmnElement="Write"><dc:Bounds x="865" y="425" width="145" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="End_shape" bpmnElement="End"><dc:Bounds x="1020" y="428" width="56" height="56"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Correct_shape" bpmnElement="Correct"><dc:Bounds x="690" y="108" width="145" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="F1_edge" bpmnElement="F1"><di:waypoint x="161" y="148"/><di:waypoint x="190" y="148"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="F2_edge" bpmnElement="F2"><di:waypoint x="330" y="148"/><di:waypoint x="355" y="148"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="F3_edge" bpmnElement="F3"><di:waypoint x="505" y="148"/><di:waypoint x="605" y="148"/><di:waypoint x="605" y="295"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="F4_edge" bpmnElement="F4"><di:waypoint x="680" y="331"/><di:waypoint x="700" y="331"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="F5_edge" bpmnElement="F5"><di:waypoint x="822" y="331"/><di:waypoint x="865" y="331"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="F6_edge" bpmnElement="F6"><di:waypoint x="761" y="285"/><di:waypoint x="761" y="188"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="F7_edge" bpmnElement="F7"><di:waypoint x="690" y="145"/><di:waypoint x="655" y="145"/><di:waypoint x="655" y="92"/><di:waypoint x="429" y="92"/><di:waypoint x="429" y="108"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="F8_edge" bpmnElement="F8"><di:waypoint x="940" y="295"/><di:waypoint x="940" y="188"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="F9_edge" bpmnElement="F9"><di:waypoint x="1010" y="154"/><di:waypoint x="1048" y="154"/><di:waypoint x="1048" y="402"/><di:waypoint x="938" y="402"/><di:waypoint x="938" y="425"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="F10_edge" bpmnElement="F10"><di:waypoint x="1010" y="456"/><di:waypoint x="1020" y="456"/></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>
